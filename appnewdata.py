@@ -138,6 +138,8 @@ if uploaded_file is not None:
     original_user_df = user_df.copy()
 
     #Exclude existing complaints from uploaded data
+
+
     # if 'Process Category' in user_df.columns:
     #     user_df = user_df[~user_df['Process Category'].str.strip().str.lower().eq('complaint')]
     #     user_df = user_df.reset_index(drop=True)
@@ -225,28 +227,21 @@ if uploaded_file is not None:
     # Drop columns as per trained model pipeline
     columns_to_drop =  [
     'Assigned To',
-    'Cashflow',
-    'Cash Payment',
+    
     'Current Activity Reason',
     'Action Post Pend',
     'Pend SLA Clock On',
-    'Parent Case',
-    'Last Action By',
     'Case ID',
     'GOC',
     'Location',
     'Process Category',
     'Pend Case',
     'Closed Date',
-    'Event Date',
-    'Disclosure Date',
+    'Event Date', 
     'Process SLA Date',
     'Current Activity Start Date',
     'Date Due To Unpend',
-    'Process Target Date',
-    'Optional/Payrun Date',
-    'Payroll Tax Month',
-    'Date Disclosure Letter Issued',
+    'Process Target Date', 
     'Last UnPend Date',
     'Current Activity SLA',
     'Failed Activity SLA',
@@ -256,8 +251,8 @@ if uploaded_file is not None:
     'Title',
     'Vulnerable Customer',
     'Event Type',
-    'Process Name'
-    
+    'Process Name',
+    'Prematurely Closed'
     ]
     user_df.drop(columns=columns_to_drop, errors='ignore', inplace=True)
 
@@ -265,14 +260,13 @@ if uploaded_file is not None:
     model_features = ['Region', 'Team', 'Processing Team', 'Case Id', 'Scheme',
        'Unique Identifier (NINO Encrypted)', 'Process Type', 'Start Date',
        'Failed Process Target', 'Fee Count', 'Current Activity',
-       'Current Activity User', 'AVC', 'Regulated Death Claim', 'Mercer Days',
-       'Days To Target', 'Overseas Arrangement', 'Pend Days (Clock off)',
-       'Member Initiated Event', 'Disclosure Deadline missed', 'Mbr Class',
-       'Mbr Location', 'Contact Method', 'Benefit Type', 'Case Data',
-       'is_complaint', 'Past_Case_Count', 'Vulnerable_Ratio', 'Gender',
-       'Start_DayOfWeek', 'Start_Month', 'Start_Year', 'Past_Complaints_Cum',
-       'Complaint_Ratio', 'Event_Location', 'Complaint_30d_Rolling',
-       'Monthly_Query_Count_Past']
+       'Current Activity User', 'Mercer Days', 'Days To Target',
+       'Pend Days (Clock off)', 'Member Initiated Event',
+       'Disclosure Deadline missed', 'Mbr Class', 'Mbr Location',
+       'Contact Method', 'Benefit Type', 'Case Data', 'is_complaint',
+       'Past_Case_Count', 'Vulnerable_Ratio', 'Gender', 'Start_DayOfWeek',
+       'Start_Month', 'Start_Year', 'Past_Complaints_Cum', 'Complaint_Ratio',
+       'Event_Location', 'Complaint_30d_Rolling', 'Monthly_Query_Count_Past']
 
     X_user = user_df[model_features].copy()
 
@@ -293,7 +287,7 @@ if uploaded_file is not None:
 
     # Predict with your model
     preds_proba = model.predict_proba(X_user)[:, 1]
-    optimal_threshold = 0.88
+    optimal_threshold = 0.83
 
     preds_label = (preds_proba > optimal_threshold).astype(int)
 
